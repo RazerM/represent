@@ -56,7 +56,7 @@ check-sdist = [
     "check-sdist>=1.5.0",
 ]
 ruff = [
-    "ruff>=0.15.22",
+    "ruff==0.17.6",
 ]
 nox = [
     "nox>=2026.4.10",
@@ -76,11 +76,7 @@ precision = 1
 exclude_lines = ["pragma: no cover", "pass"]
 
 [tool.ruff.lint]
-select = [
-    "E4", "E7", "E9", "F", # ruff defaults
-    "I", # isort
-    "UP", # pyupgrade
-]
+extend-select = ["RUF"]
 
 [tool.towncrier]
 filename = "CHANGELOG.md"

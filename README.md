@@ -35,7 +35,8 @@ class Rectangle:
         self.width = width
         self.height = height
 
-rect = Rectangle('Timothy', 'red', 15, 4.5)
+
+rect = Rectangle("Timothy", "red", 15, 4.5)
 print(rect)
 ```
 
@@ -58,16 +59,18 @@ class ContrivedExample(ReprHelperMixin, object):
         self.km = 1.60934 * miles
 
     def _repr_helper_(self, r):
-        r.positional_from_attr('description')
+        r.positional_from_attr("description")
         r.positional_with_value(self.degrees * 3.141592654 / 180)
-        r.keyword_from_attr('shape')
-        r.keyword_from_attr('color', '_color')
-        r.keyword_with_value('miles', self.km / 1.60934)
+        r.keyword_from_attr("shape")
+        r.keyword_from_attr("color", "_color")
+        r.keyword_with_value("miles", self.km / 1.60934)
 
-ce = ContrivedExample('does something', 0.345, 'square', 'red', 22)
+
+ce = ContrivedExample("does something", 0.345, "square", "red", 22)
 
 print(ce)
 from IPython.lib.pretty import pprint
+
 pprint(ce)
 ```
 
