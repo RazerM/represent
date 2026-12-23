@@ -31,7 +31,7 @@ Changelog = "https://github.com/RazerM/represent/blob/main/CHANGELOG.md"
 
 [dependency-groups]
 coverage = [
-    "coverage[toml]",
+    "coverage[toml]>=7.14.1",
 ]
 dev = [
     { include-group = "check-sdist" },
@@ -43,26 +43,26 @@ dev = [
     { include-group = "towncrier" },
 ]
 test = [
-    "ipython",
-    "pytest",
-    "rich",
+    "ipython>=8.0.0",
+    "pytest>=9.0.3",
+    "rich>=12.6.0",
 ]
 docs = [
-    "parver",
-    "sphinx",
-    "furo",
+    "parver>=0.5",
+    "sphinx>=7.4.7",
+    "furo>=2024.8.6",
 ]
 check-sdist = [
-    "check-sdist",
+    "check-sdist>=1.5.0",
 ]
 ruff = [
-    "ruff",
+    "ruff>=0.15.22",
 ]
 nox = [
     "nox>=2026.4.10",
 ]
 towncrier = [
-    "towncrier",
+    "towncrier>=25.8.0",
 ]
 
 [tool.coverage.run]

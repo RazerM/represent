@@ -823,34 +823,34 @@ towncrier = [
 [package.metadata]
 
 [package.metadata.requires-dev]
-check-sdist = [{ name = "check-sdist" }]
-coverage = [{ name = "coverage", extras = ["toml"] }]
+check-sdist = [{ name = "check-sdist", specifier = ">=1.5.0" }]
+coverage = [{ name = "coverage", extras = ["toml"], specifier = ">=7.14.1" }]
 dev = [
-    { name = "check-sdist" },
-    { name = "coverage", extras = ["toml"] },
-    { name = "furo" },
-    { name = "ipython" },
+    { name = "check-sdist", specifier = ">=1.5.0" },
+    { name = "coverage", extras = ["toml"], specifier = ">=7.14.1" },
+    { name = "furo", specifier = ">=2024.8.6" },
+    { name = "ipython", specifier = ">=8.0.0" },
     { name = "nox", specifier = ">=2026.4.10" },
-    { name = "parver" },
-    { name = "pytest" },
-    { name = "rich" },
-    { name = "ruff" },
-    { name = "sphinx" },
-    { name = "towncrier" },
+    { name = "parver", specifier = ">=0.5" },
+    { name = "pytest", specifier = ">=9.0.3" },
+    { name = "rich", specifier = ">=12.6.0" },
+    { name = "ruff", specifier = ">=0.15.22" },
+    { name = "sphinx", specifier = ">=7.4.7" },
+    { name = "towncrier", specifier = ">=25.8.0" },
 ]
 docs = [
-    { name = "furo" },
-    { name = "parver" },
-    { name = "sphinx" },
+    { name = "furo", specifier = ">=2024.8.6" },
+    { name = "parver", specifier = ">=0.5" },
+    { name = "sphinx", specifier = ">=7.4.7" },
 ]
 nox = [{ name = "nox", specifier = ">=2026.4.10" }]
-ruff = [{ name = "ruff" }]
+ruff = [{ name = "ruff", specifier = ">=0.15.22" }]
 test = [
-    { name = "ipython" },
-    { name = "pytest" },
-    { name = "rich" },
+    { name = "ipython", specifier = ">=8.0.0" },
+    { name = "pytest", specifier = ">=9.0.3" },
+    { name = "rich", specifier = ">=12.6.0" },
 ]
-towncrier = [{ name = "towncrier" }]
+towncrier = [{ name = "towncrier", specifier = ">=25.8.0" }]
 
 [[package]]
 name = "requests"
