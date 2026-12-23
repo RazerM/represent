@@ -1,4 +1,9 @@
+from collections.abc import Iterator
+from contextlib import contextmanager
+
 import nox
+
+nox.needs_version = ">=2026.4.10"
 
 nox.options.reuse_existing_virtualenvs = True
 nox.options.default_venv_backend = "uv"
@@ -15,7 +20,32 @@ def tests(session: nox.Session) -> None:
     session.run("coverage", "run", "-m", "pytest", *session.posargs)
 
 
+@nox.session(name="test-min-deps", python=PYTHON_VERSIONS)
+def test_min_deps(session: nox.Session) -> None:
+    with restore_file("uv.lock"):
+        session.run_install(
+            "uv",
+            "sync",
+            "--no-default-groups",
+            "--group=test",
+            "--resolution=lowest-direct",
+        )
+
+        session.run("pytest", *session.posargs)
+
+
 @nox.session
 def docs(session: nox.Session) -> None:
     session.run_install("uv", "sync", "--no-default-groups", "--group=docs")
     session.run("sphinx-build", "-W", "-b", "html", "docs", "docs/_build/html")
+
+
+@contextmanager
+def restore_file(path: str) -> Iterator[None]:
+    with open(path, "rb") as f:
+        original = f.read()
+    try:
+        yield
+    finally:
+        with open(path, "wb") as f:
+            f.write(original)
