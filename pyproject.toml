@@ -59,7 +59,7 @@ ruff = [
     "ruff",
 ]
 nox = [
-    "nox",
+    "nox>=2026.4.10",
 ]
 towncrier = [
     "towncrier",

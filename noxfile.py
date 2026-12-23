@@ -1,5 +1,7 @@
 import nox
 
+nox.needs_version = ">=2026.4.10"
+
 nox.options.reuse_existing_virtualenvs = True
 nox.options.default_venv_backend = "uv"
 

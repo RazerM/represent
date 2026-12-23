@@ -830,7 +830,7 @@ dev = [
     { name = "coverage", extras = ["toml"] },
     { name = "furo" },
     { name = "ipython" },
-    { name = "nox" },
+    { name = "nox", specifier = ">=2026.4.10" },
     { name = "parver" },
     { name = "pytest" },
     { name = "rich" },
@@ -843,7 +843,7 @@ docs = [
     { name = "parver" },
     { name = "sphinx" },
 ]
-nox = [{ name = "nox" }]
+nox = [{ name = "nox", specifier = ">=2026.4.10" }]
 ruff = [{ name = "ruff" }]
 test = [
     { name = "ipython" },
