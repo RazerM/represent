@@ -2,7 +2,7 @@ from abc import ABCMeta, abstractmethod
 
 from .utilities import Parantheses, inherit_docstrings
 
-__all__ = ["ReprHelper", "PrettyReprHelper", "RichReprHelper"]
+__all__ = ["PrettyReprHelper", "ReprHelper", "RichReprHelper"]
 
 
 class BaseReprHelper(metaclass=ABCMeta):

@@ -54,13 +54,18 @@ jobs:
         with:
           enable-cache: true
       - uses: j178/prek-action@ffc18817213fd6a7359ef0c4a8f3bcbc1590bee2 # v3.1.2
+        env:
+          # Without a token, zizmor silently skips the checks that need GitHub.
+          GH_TOKEN: ${{ github.token }}
       - run: uv sync --only-group check-sdist
       - run: uv run check-sdist
 
   alls-green:
+    name: all required checks passed
     if: always()
     needs: [tests, lint]
     runs-on: ubuntu-latest
     steps:
-      - run: test "${{ needs.tests.result }}" = success
-      - run: test "${{ needs.lint.result }}" = success
+      - uses: re-actors/alls-green@b5b5b37504aa4183270bd3d855c52a67f212be35 # v1.3.0
+        with:
+          jobs: ${{ toJSON(needs) }}
