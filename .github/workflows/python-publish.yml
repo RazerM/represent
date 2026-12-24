@@ -33,7 +33,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     environment:
-      name: pypi
+      name: publish
       url: https://pypi.org/p/represent
     permissions:
       id-token: write
