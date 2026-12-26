@@ -79,6 +79,9 @@ exclude_lines = ["pragma: no cover", "pass"]
 
 [tool.ruff.lint]
 extend-select = ["RUF"]
+ignore = [
+    "PT031", # makes tests harder to read by moving code out of pytest.warns blocks
+]
 
 [tool.towncrier]
 filename = "CHANGELOG.md"
