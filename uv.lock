@@ -957,6 +957,9 @@ docs = [
 nox = [
     { name = "nox" },
 ]
+release = [
+    { name = "packaging" },
+]
 ruff = [
     { name = "ruff" },
 ]
@@ -993,6 +996,7 @@ docs = [
     { name = "sphinx", marker = "python_full_version >= '3.13'", specifier = ">=7.4.7" },
 ]
 nox = [{ name = "nox", specifier = ">=2026.4.10" }]
+release = [{ name = "packaging", specifier = ">=26.3" }]
 ruff = [{ name = "ruff", specifier = "==0.17.6" }]
 test = [
     { name = "ipython", specifier = ">=8.0.0" },

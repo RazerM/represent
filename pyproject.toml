@@ -60,6 +60,9 @@ ruff = [
 nox = [
     "nox>=2026.4.10",
 ]
+release = [
+    "packaging>=26.3",
+]
 towncrier = [
     "towncrier>=25.8.0",
 ]
